@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ListingLift — Amazon Detail Page SEO Optimizer</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="logo">LL</span>
+    <div>
+      <h1>ListingLift</h1>
+      <p class="tagline">Amazon detail page SEO optimizer for vendors</p>
+    </div>
+  </div>
+  <div class="top-actions">
+    <button id="btn-sample" class="btn btn-secondary">Load sample</button>
+    <button id="btn-clear" class="btn btn-ghost">Clear</button>
+  </div>
+</header>
+
+<main class="layout">
+  <!-- LEFT: input + score -->
+  <section class="panel input-panel">
+    <h2>Your listing</h2>
+    <p class="hint">Paste your current detail page copy. Everything stays in your browser.</p>
+
+    <label for="asin">ASIN <span class="optional">(optional)</span></label>
+    <input id="asin" type="text" placeholder="e.g. B0XXXXXXXX" maxlength="10">
+
+    <label for="brand">Brand</label>
+    <input id="brand" type="text" placeholder="e.g. TrailPeak">
+
+    <label for="category">Category</label>
+    <select id="category">
+      <option>Electronics</option>
+      <option>Home &amp; Kitchen</option>
+      <option>Beauty &amp; Personal Care</option>
+      <option>Sports &amp; Outdoors</option>
+      <option>Office Products</option>
+      <option>Tools &amp; Home Improvement</option>
+      <option>Pet Supplies</option>
+      <option>Baby</option>
+      <option>Health &amp; Household</option>
+      <option>Clothing</option>
+    </select>
+
+    <label for="title">Product title <span id="title-count" class="count">0 / 200</span></label>
+    <input id="title" type="text" placeholder="Product title">
+
+    <label>Bullet points <span class="optional">(up to 5)</span></label>
+    <div id="bullets">
+      <textarea class="bullet" rows="2" placeholder="Bullet 1"></textarea>
+      <textarea class="bullet" rows="2" placeholder="Bullet 2"></textarea>
+      <textarea class="bullet" rows="2" placeholder="Bullet 3"></textarea>
+      <textarea class="bullet" rows="2" placeholder="Bullet 4"></textarea>
+      <textarea class="bullet" rows="2" placeholder="Bullet 5"></textarea>
+    </div>
+
+    <label for="description">Product description</label>
+    <textarea id="description" rows="5" placeholder="Product description"></textarea>
+
+    <label for="backend">Backend search terms <span id="backend-count" class="count">0 / 250 bytes</span></label>
+    <textarea id="backend" rows="3" placeholder="space-separated search terms, no commas, no repeats"></textarea>
+
+    <label for="keywords">Target keywords <span class="optional">(comma separated)</span></label>
+    <input id="keywords" type="text" placeholder="insulated water bottle, stainless steel bottle, gym water bottle">
+
+    <div class="score-box">
+      <div class="score-head">
+        <span class="score-label">SEO score</span>
+        <span id="score-number" class="score-number">0</span>
+        <span class="score-max">/ 100</span>
+      </div>
+      <div class="score-bar"><div id="score-fill" class="score-fill"></div></div>
+      <p id="score-verdict" class="score-verdict"></p>
+      <ul id="score-checks" class="checks"></ul>
+    </div>
+  </section>
+
+  <!-- RIGHT: trends, Claude, before/after, export -->
+  <section class="right-col">
+    <section class="panel">
+      <h2>Trend keywords <span class="pill">sample data</span></h2>
+      <p class="hint">Trending terms for <strong id="trend-category">Electronics</strong>. Toggle any term to add it to your target keywords. These are sample lists, verify them against your own keyword tool before publishing.</p>
+      <div id="trend-list" class="trend-list"></div>
+      <div class="trend-add">
+        <input id="trend-custom" type="text" placeholder="Add your own keyword">
+        <button id="btn-add-trend" class="btn btn-secondary">Add</button>
+      </div>
+      <p class="hint small">Real trend data comes from tools like Helium 10, Jungle Scout, or Amazon Brand Analytics.</p>
+    </section>
+
+    <section class="panel">
+      <h2>Rewrite with Claude</h2>
+      <p class="hint">Claude rewrites your title, bullets, description, and backend terms using your target keywords and Amazon's listing rules.</p>
+      <details class="settings">
+        <summary>Claude settings</summary>
+        <label for="api-key">Anthropic API key</label>
+        <input id="api-key" type="password" placeholder="sk-ant-..." autocomplete="off">
+        <p class="hint small">Your key is stored only in this browser's local storage. It is sent only to api.anthropic.com, never to us or any other server. Remove it any time with the button below.</p>
+        <label for="model">Model</label>
+        <input id="model" type="text" value="claude-sonnet-4-20250514">
+        <button id="btn-remove-key" class="btn btn-ghost small">Remove saved key</button>
+      </details>
+      <div class="rewrite-actions">
+        <button id="btn-rewrite" class="btn btn-primary">Rewrite with Claude</button>
+        <button id="btn-copy-prompt" class="btn btn-secondary">Copy Claude prompt</button>
+      </div>
+      <p id="rewrite-status" class="status" role="status"></p>
+    </section>
+
+    <section class="panel" id="results-panel" hidden>
+      <h2>Before / after</h2>
+      <p class="hint">Optimized copy with your target keywords highlighted. New score: <strong id="new-score"></strong></p>
+      <div class="before-after">
+        <div class="ba-col">
+          <h3>Original</h3>
+          <div id="original-view" class="listing-view"></div>
+        </div>
+        <div class="ba-col">
+          <h3>Optimized</h3>
+          <div id="optimized-view" class="listing-view"></div>
+        </div>
+      </div>
+      <div class="export-actions">
+        <button id="btn-copy-text" class="btn btn-secondary">Copy optimized listing</button>
+        <button id="btn-download-txt" class="btn btn-secondary">Download .txt</button>
+        <button id="btn-export-csv" class="btn btn-secondary">Export CSV row</button>
+      </div>
+      <p id="export-status" class="status" role="status"></p>
+    </section>
+  </section>
+</main>
+
+<footer class="footer">
+  <p>ListingLift runs entirely in your browser. No listing data or API key leaves your device except the API call you trigger to api.anthropic.com. Verify all checks against Amazon's current style guide before publishing.</p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
