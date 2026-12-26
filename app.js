@@ -91,7 +91,9 @@ function readListing() {
 function writeListing(l) {
   els.asin.value = l.asin || '';
   els.brand.value = l.brand || '';
-  els.category.value = l.category || 'Electronics';
+  // Normalize: a saved category that is not a known option would otherwise
+  // leave the select blank and break trend rendering.
+  els.category.value = (l.category && TRENDS[l.category]) ? l.category : 'Electronics';
   els.title.value = l.title || '';
   els.bullets.forEach((b, i) => { b.value = (l.bullets && l.bullets[i]) || ''; });
   els.description.value = l.description || '';
@@ -250,6 +252,7 @@ function addCustomTrend() {
   const term = els.trendCustom.value.trim().toLowerCase();
   if (!term) return;
   const cat = els.category.value;
+  if (!TRENDS[cat]) TRENDS[cat] = []; // guard: category may be invalid from saved data
   if (!TRENDS[cat].includes(term)) TRENDS[cat].push(term);
   selectedTrends.add(term);
   const kws = parseKeywords(els.keywords.value);
@@ -371,13 +374,17 @@ async function rewriteWithClaude() {
 /* ---------- Before / after ---------- */
 let lastOptimized = null;
 function highlightKeywords(text, keywords) {
-  let html = esc(text);
-  const sorted = keywords.filter(Boolean).sort((a, b) => b.length - a.length);
-  for (const kw of sorted) {
-    const re = new RegExp('(' + kw.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'gi');
-    html = html.replace(re, '<mark>$1</mark>');
-  }
-  return html;
+  // Single-pass replace over the escaped text: escaping each keyword the
+  // same way keeps terms with & or quotes matching, and one pass means an
+  // inserted <mark> is never re-scanned, so overlapping keywords
+  // (e.g. "water bottle" and "bottle") can never nest marks.
+  const html = esc(text);
+  const terms = (keywords || []).filter(Boolean)
+    .map(k => esc(k).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'))
+    .sort((a, b) => b.length - a.length);
+  if (!terms.length) return html;
+  const re = new RegExp('(' + terms.join('|') + ')', 'gi');
+  return html.replace(re, '<mark>$1</mark>');
 }
 function listingHtml(l, keywords) {
   const hl = t => keywords ? highlightKeywords(t, keywords) : esc(t);

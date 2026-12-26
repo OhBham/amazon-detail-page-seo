@@ -105,6 +105,7 @@ textarea { resize: vertical; }
   height: 10px; background: #e8edf3; border-radius: 5px; overflow: hidden; margin: 6px 0;
 }
 .score-fill { height: 100%; width: 0; background: #c0392b; transition: width 0.3s; }
+.score-fill.bad { background: #c0392b; }
 .score-fill.ok { background: #e67e22; }
 .score-fill.good { background: #27ae60; }
 .score-verdict { font-size: 14px; margin: 0 0 10px; }
