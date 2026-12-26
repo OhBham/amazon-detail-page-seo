@@ -2,6 +2,16 @@
 
 A browser-only tool for Amazon vendors that scores a detail page listing against Amazon's listing rules, surfaces trending keywords for the product's category, and rewrites the listing with Claude so products rank better in Amazon search and on Google.
 
+## Live demo
+
+Try it here: https://ohbham.github.io/amazon-detail-page-seo/
+
+The demo runs entirely in your browser with sample data. Nothing is uploaded anywhere.
+
+## Why I built this
+
+I work as a Customer Success Manager at Amazon Vendor Services, managing 20 vendor accounts and an $850M+ portfolio. Detail page copy is what the vendors I work with get wrong most often, and it is also the cheapest thing to fix. I built ListingLift to score a listing against Amazon's rules and rewrite it with current trend keywords, so a vendor can see exactly what to change and why.
+
 ## Who it is for
 
 Amazon vendors and sellers who write their own detail page copy and want a fast, repeatable way to check a listing and improve it with current search trends, without handing their catalog to a third-party service.
@@ -14,6 +24,10 @@ No build step, no server, no dependencies.
 - **GitHub Pages:** enable Pages on the repository (Settings → Pages → deploy from the `main` branch). The app is a static site.
 
 All data stays in your browser. Your listing and your API key are saved only in localStorage on your own device.
+
+## Screenshots
+
+Screenshots are coming once the live demo is up.
 
 ## Features
 
