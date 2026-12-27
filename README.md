@@ -27,7 +27,7 @@ All data stays in your browser. Your listing and your API key are saved only in 
 
 ## Screenshots
 
-Screenshots are coming once the live demo is up.
+![ListingLift SEO score](screenshots/listinglift-score.png)
 
 ## Features
 
